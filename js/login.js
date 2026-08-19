@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
         accion: "login",
         nombre: nombre,
         correo: correo,
-        password: password, // Mapeado a 'password' que espera el backend
+        contrasena: password, // <-- antes decía "password"
         rol: rol
       });
 
