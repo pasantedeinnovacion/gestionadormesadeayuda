@@ -1,0 +1,23 @@
+/* Barra lateral */
+.sidebar{background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;padding:22px 16px}.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 22px}.brand-icon{width:34px;height:34px;flex:none}.brand-name{font-size:12.5px;line-height:1.25;font-weight:800;color:var(--navy);letter-spacing:.2px}.brand-name small{display:block;font-weight:600;color:var(--blue);font-size:11px}nav.nav{display:flex;flex-direction:column;gap:3px}.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:#42505f;font-size:14.5px;font-weight:600;cursor:pointer;transition:background .15s}.nav-item svg{width:18px;height:18px;flex:none;stroke:#5c6b7a}.nav-item:hover{background:#f2f5f8}.nav-item.active{background:var(--blue-soft);color:var(--navy)}.nav-item.active svg{stroke:var(--navy)}.sidebar-footer{font-size:11.5px;color:#a7b0ba;padding:6px 8px}
+
+
+/* Logo institucional HUN */
+.logo-institucional {
+    display: block;
+    width: 100%;
+    max-width: 215px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 16px;
+}
+
+/* Logo institucional */
+.logo-institucional {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  margin: 0 auto 14px;
+  object-fit: contain;
+}

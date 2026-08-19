@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nueva solicitud · Control de Mesa de Ayuda · HUN</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/formularios.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- =====================================================
+       SIDEBAR
+  ====================================================== -->
+
+  <aside class="sidebar">
+
+    <div>
+
+      <div class="brand">
+
+        <img
+          src="img/logo-hun.png"
+          alt="Hospital Universitario Nacional de Colombia"
+          class="logo-institucional"
+        >
+
+      </div>
+
+
+      <nav class="nav" id="nav">
+
+        <!-- INICIO -->
+
+        <a
+          class="nav-item"
+          data-view="inicio"
+          href="inicio.html"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 11l9-8 9 8"/>
+            <path d="M5 10v10h14V10"/>
+          </svg>
+
+          Inicio
+
+        </a>
+
+
+        <!-- PANEL -->
+
+        <a
+          class="nav-item"
+          data-view="panel"
+          href="panel.html"
+          data-role="admin"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+
+          Panel
+
+        </a>
+
+
+        <!-- NUEVA SOLICITUD -->
+
+        <a
+          class="nav-item active"
+          data-view="nueva"
+          href="nueva.html"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M12 10v6"/>
+            <path d="M9 13h6"/>
+          </svg>
+
+          Nueva solicitud
+
+        </a>
+
+
+        <!-- SOLICITUDES -->
+
+        <a
+          class="nav-item"
+          data-view="solicitudes"
+          href="solicitudes.html"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M7 9h10"/>
+            <path d="M7 13h10"/>
+            <path d="M7 17h6"/>
+          </svg>
+
+          Solicitudes
+
+        </a>
+
+
+        <!-- CASOS -->
+
+        <a
+          class="nav-item"
+          data-view="casos"
+          href="casos.html"
+          data-role="admin"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+          </svg>
+
+          Casos
+
+        </a>
+
+
+        <!-- REPORTES -->
+
+        <a
+          class="nav-item"
+          data-view="reportes"
+          href="reportes.html"
+          data-role="admin"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 20V10"/>
+            <path d="M12 20V4"/>
+            <path d="M20 20v-7"/>
+          </svg>
+
+          Reportes
+
+        </a>
+
+
+        <!-- CONFIGURACIÓN -->
+
+        <a
+          class="nav-item"
+          data-view="config"
+          href="configuracion.html"
+          data-role="admin"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+
+            <circle cx="12" cy="12" r="3"/>
+
+            <path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 01-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 010-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34H9a1.7 1.7 0 001-1.55V3a2 2 0 014 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87V9a1.7 1.7 0 001.55 1H21a2 2 0 010 4h-.09a1.7 1.7 0 00-1.55 1z"/>
+
+          </svg>
+
+          Configuración
+
+        </a>
+
+      </nav>
+
+    </div>
+
+
+    <!-- FOOTER SIDEBAR -->
+
+    <div class="sidebar-footer">
+
+      v1.2.0 Institucional
+
+      <button
+        type="button"
+        class="btn-secondary"
+        onclick="logout()"
+        style="width:100%;margin-top:12px;"
+      >
+        Cerrar sesión
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- =====================================================
+       CONTENIDO PRINCIPAL
+  ====================================================== -->
+
+  <div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+      <h1>
+        Control de Mesa de Ayuda
+      </h1>
+
+      <div class="topbar-right">
+
+        <div class="search-box">
+          🔎 Buscar...
+        </div>
+
+        <div class="icon-btn">
+          🔔
+        </div>
+
+        <div class="icon-btn">
+          👤
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         CONTENIDO
+    ==================================================== -->
+
+    <main class="content">
+
+
+      <form id="solicitud-form">
+
+
+        <p class="subtitle">
+          Registre la información necesaria para atender el requerimiento.
+        </p>
+
+
+        <!-- =================================================
+             IDENTIFICACIÓN
+        ================================================== -->
+
+        <div class="form-card">
+
+          <h3>
+            🆔 Identificación de la mesa de ayuda
+          </h3>
+
+          <div class="form-grid">
+
+
+            <div class="field">
+
+              <label for="id-solicitud">
+                Número / ID de la Mesa de Ayuda
+              </label>
+
+              <input
+                id="id-solicitud"
+                name="idSolicitud"
+                type="text"
+                placeholder="Ejemplo: MDA-000128"
+                autocomplete="off"
+                required
+              >
+
+              <small>
+                Ingrese manualmente el número o código asignado a esta mesa de ayuda.
+              </small>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             INFORMACIÓN DEL SOLICITANTE
+        ================================================== -->
+
+        <div class="form-card">
+
+          <h3>
+            👤 Información del solicitante
+          </h3>
+
+          <div class="form-grid">
+
+
+            <div class="field">
+
+              <label for="nombre">
+                Nombre completo
+              </label>
+
+              <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                placeholder="Nombre completo"
+                autocomplete="name"
+                required
+              >
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TIPO DE SOLICITUD
+        ================================================== -->
+
+        <div class="form-card">
+
+          <h3>
+            🏷️ Tipo de solicitud
+          </h3>
+
+
+          <div class="field">
+
+            <label for="tipo-solicitud">
+              Tipo de solicitud
+            </label>
+
+            <select
+              id="tipo-solicitud"
+              name="tipo"
+              required
+            >
+
+              <option value="">
+                Seleccione una opción
+              </option>
+
+              <option value="Creación de usuario REDCap">
+                Creación de usuario REDCap
+              </option>
+
+              <option value="Creación de usuario Windows">
+                Creación de usuario Windows
+              </option>
+
+              <option value="Solicitud de base de datos">
+                Solicitud de base de datos
+              </option>
+
+              <option value="Creación de proyecto REDCap">
+                Creación de proyecto REDCap
+              </option>
+
+              <option value="Cambio de contraseña Windows">
+                Cambio de contraseña Windows
+              </option>
+
+              <option value="Otro">
+                Otro
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div
+            class="field"
+            id="tipo-otro-wrap"
+            hidden
+            style="margin-top:16px"
+          >
+
+            <label for="tipo-otro">
+              Especifique el tipo de solicitud
+            </label>
+
+            <input
+              id="tipo-otro"
+              name="tipoOtro"
+              type="text"
+              placeholder="Especifique el tipo"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FECHAS DE SEGUIMIENTO
+        ================================================== -->
+
+        <div class="form-card">
+
+          <h3>
+            📅 Fechas de seguimiento
+          </h3>
+
+
+          <div class="form-grid">
+
+
+            <!-- FECHA SOLICITUD -->
+
+            <div class="field">
+
+              <label for="fecha-solicitud">
+                Fecha en que el solicitante hace la solicitud
+              </label>
+
+              <input
+                name="fechaSolicitud"
+                id="fecha-solicitud"
+                type="date"
+                required
+              >
+
+            </div>
+
+
+            <!-- FECHA MONTAJE -->
+
+            <div class="field">
+
+              <label for="fecha-montaje">
+                Fecha en la que se monta la mesa de ayuda
+              </label>
+
+              <input
+                name="fechaMontaje"
+                id="fecha-montaje"
+                type="date"
+              >
+
+            </div>
+
+
+            <!-- FECHA RESPUESTA -->
+
+            <div class="field">
+
+              <label for="fecha-respuesta">
+                Fecha en la que responden la mesa de ayuda
+              </label>
+
+              <input
+                name="fechaRespuesta"
+                id="fecha-respuesta"
+                type="date"
+              >
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             DETALLE DE LA SOLICITUD
+        ================================================== -->
+
+        <div class="form-card">
+
+          <h3>
+            📄 Detalle de la solicitud
+          </h3>
+
+
+          <div
+            class="field"
+            style="margin-bottom:16px"
+          >
+
+            <label for="especificaciones">
+              Especificaciones de la solicitud
+            </label>
+
+            <textarea
+              id="especificaciones"
+              name="especificaciones"
+              placeholder="Describa detalladamente la solicitud..."
+              required
+            ></textarea>
+
+          </div>
+
+
+          <div
+            class="field"
+            style="margin-bottom:16px"
+          >
+
+            <label for="observaciones">
+              Observaciones (Opcional)
+            </label>
+
+            <textarea
+              id="observaciones"
+              name="observaciones"
+              placeholder="Agregue observaciones adicionales..."
+            ></textarea>
+
+          </div>
+
+
+          <!-- ENLACE -->
+
+          <div class="field">
+
+            <label for="enlace">
+              Enlace (Opcional)
+            </label>
+
+            <input
+              id="enlace"
+              name="enlace"
+              type="url"
+              placeholder="https://..."
+              autocomplete="off"
+            >
+
+            <small>
+              Link de referencia relacionado con la solicitud (ticket, documento, evidencia, etc.).
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ACCIONES
+        ================================================== -->
+
+        <div class="form-actions">
+
+
+          <button
+            class="btn-secondary"
+            type="button"
+            onclick="showView('solicitudes')"
+          >
+            Cancelar
+          </button>
+
+
+          <button
+            class="btn-primary"
+            type="submit"
+          >
+            Registrar solicitud
+          </button>
+
+
+        </div>
+
+
+      </form>
+
+
+    </main>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     SCRIPTS
+====================================================== -->
+
+<script src="js/api-config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/nueva.js"></script>
+
+</body>
+</html>

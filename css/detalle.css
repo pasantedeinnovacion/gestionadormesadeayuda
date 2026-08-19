@@ -1,0 +1,182 @@
+/* Detalle */
+.detail-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.detail-title{display:flex;align-items:center;gap:12px}.detail-title h2{margin:0;font-size:26px;font-weight:800}.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:700;font-size:13.5px;margin-bottom:14px;cursor:pointer}.grid-detail{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:start}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}.info-label{font-size:11.5px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.4px;margin-bottom:5px}.info-val{font-size:14.5px;font-weight:600}.detail-box{background:var(--gray-soft);border-radius:8px;padding:16px;font-size:14px;line-height:1.55;color:#3a4550;margin-top:8px}.priority{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;background:var(--red-soft);color:var(--red)}.timeline-item{display:flex;gap:12px;padding:12px 0}.timeline-dot{width:9px;height:9px;border-radius:50%;background:var(--green);margin-top:6px;flex:none}.timeline-item .t-title{font-weight:700;font-size:13.8px}.timeline-item .t-sub{font-size:12.5px;color:var(--muted)}.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:12.5px;font-weight:700}.badge .bd{width:7px;height:7px;border-radius:50%}.badge.proceso{background:var(--blue-soft);color:var(--blue)}.badge.proceso .bd{background:var(--blue)}.badge.pendiente{background:var(--orange-soft);color:#a4680f}.badge.pendiente .bd{background:var(--orange)}.badge.resuelta{background:var(--green-soft);color:var(--green)}.badge.resuelta .bd{background:var(--green)}
+/* =========================================================
+   MESA DE AYUDA HUN
+   ESTILOS — VISTA DE CASOS (tabla expandible por persona)
+   Agregar al final de detalle.css
+   ========================================================= */
+
+/* -----------------------------------------------------------
+   FILA DE CASO (persona)
+   ----------------------------------------------------------- */
+
+#casos-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#casos-table thead th {
+  text-align: left;
+  font-size: 13px;
+  color: var(--text-muted, #6b7280);
+  font-weight: 600;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+  white-space: nowrap;
+}
+
+#casos-table tbody td {
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--text, #1f2937);
+  border-bottom: 1px solid var(--border, #e5e7eb);
+  vertical-align: middle;
+}
+
+.fila-caso {
+  transition: background-color 0.15s ease;
+}
+
+.fila-caso:hover {
+  background-color: var(--bg-hover, #f9fafb);
+}
+
+.celda-flecha {
+  width: 24px;
+  text-align: center;
+  color: var(--text-muted, #6b7280);
+  font-size: 12px;
+  user-select: none;
+}
+
+.vacio {
+  padding: 24px 14px;
+  text-align: center;
+  color: var(--text-muted, #6b7280);
+  font-size: 14px;
+}
+
+/* -----------------------------------------------------------
+   FILA DE DETALLE (contenedor de las mesas de la persona)
+   ----------------------------------------------------------- */
+
+.fila-detalle-contenedor td {
+  padding: 0;
+  background-color: var(--bg-subtle, #f9fafb);
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.detalle-mesas {
+  padding: 16px 20px 20px 44px;
+}
+
+.cargando-mesas,
+.vacio-mesas {
+  margin: 0;
+  padding: 10px 0;
+  font-size: 13.5px;
+  color: var(--text-muted, #6b7280);
+  font-style: italic;
+}
+
+/* -----------------------------------------------------------
+   TABLA DE MESAS (dentro del detalle expandido)
+   ----------------------------------------------------------- */
+
+.tabla-mesas {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tabla-mesas thead th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted, #6b7280);
+  font-weight: 600;
+  padding: 8px 12px;
+  background-color: var(--bg-subtle, #f3f4f6);
+  border-bottom: 1px solid var(--border, #e5e7eb);
+  white-space: nowrap;
+}
+
+.tabla-mesas tbody td {
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: var(--text, #1f2937);
+  border-bottom: 1px solid var(--border, #eef0f2);
+}
+
+.tabla-mesas tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.fila-mesa {
+  transition: background-color 0.15s ease;
+}
+
+.fila-mesa:hover {
+  background-color: var(--bg-hover, #f3f4f6);
+}
+
+/* -----------------------------------------------------------
+   BADGES DE ESTADO (reutilizados en la tabla de casos y de mesas)
+   ----------------------------------------------------------- */
+
+.badge-estado {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge-pendiente {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge-proceso {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-resuelta {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge-neutro {
+  background-color: #f3f4f6;
+  color: #4b5563;
+}
+
+/* -----------------------------------------------------------
+   RESPONSIVE
+   ----------------------------------------------------------- */
+
+@media (max-width: 720px) {
+
+  .detalle-mesas {
+    padding: 14px 12px 18px 28px;
+  }
+
+  #casos-table thead th,
+  #casos-table tbody td {
+    padding: 8px 8px;
+    font-size: 13px;
+  }
+
+  .tabla-mesas thead th,
+  .tabla-mesas tbody td {
+    padding: 7px 8px;
+    font-size: 12.5px;
+  }
+}
