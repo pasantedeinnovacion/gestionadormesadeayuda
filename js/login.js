@@ -17,10 +17,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
-  // Definición o fallback automático a la ruta del Proxy Serverless
-  const ENDPOINT_API = (typeof API_URL === "string" && API_URL.trim() !== "") 
-    ? API_URL 
-    : "/api/proxy";
+  // Sin proxy: se llama directo a la URL de Apps Script definida en api-config.js.
+  const ENDPOINT_API = API_URL;
 
   // Guardamos temporalmente los datos necesarios para el paso OTP.
   let sesionPendiente = null;
@@ -53,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
         accion: "login",
         nombre: nombre,
         correo: correo,
-        contrasena: password, // <-- antes decía "password"
+        contrasena: password,
         rol: rol
       });
 
@@ -256,15 +254,22 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* =========================================================
-     LLAMADA GENÉRICA A LA API (a través del Proxy)
+     LLAMADA GENÉRICA A LA API (directo a Apps Script, sin proxy)
      ========================================================= */
 
   async function llamarApi(payload) {
 
+    // Agrega el API_KEY como "secret" en cada petición, que es lo
+    // que valida validarSecreto() en código.gs.
+    const cuerpo = Object.assign({}, payload, {
+      secret: (typeof API_KEY === "string" ? API_KEY : "")
+    });
+
     const response = await fetch(ENDPOINT_API, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      // text/plain evita el preflight OPTIONS que Apps Script no maneja.
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(cuerpo)
     });
 
     if (!response.ok) {
