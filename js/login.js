@@ -17,6 +17,11 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
+  // Definición o fallback automático a la ruta del Proxy Serverless
+  const ENDPOINT_API = (typeof API_URL === "string" && API_URL.trim() !== "") 
+    ? API_URL 
+    : "/api/proxy";
+
   // Guardamos temporalmente los datos necesarios para el paso OTP.
   let sesionPendiente = null;
 
@@ -39,20 +44,6 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    if (
-      typeof API_URL !== "string" ||
-      !API_URL ||
-      !API_URL.includes("script.google.com/macros/s/")
-    ) {
-      mostrarMensaje(
-        loginMessage,
-        "No se ha configurado correctamente la conexión con Google Apps Script.",
-        "error"
-      );
-      console.error("API_URL no está configurada correctamente:", API_URL);
-      return;
-    }
-
     loginButton.disabled = true;
     loginButton.textContent = "Verificando...";
 
@@ -62,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
         accion: "login",
         nombre: nombre,
         correo: correo,
-        contrasena: password,
+        password: password, // Mapeado a 'password' que espera el backend
         rol: rol
       });
 
@@ -92,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      // Por si algún día el backend permite saltarse el OTP.
+      // Por si el backend permite saltarse el OTP.
       if (resultado.usuario) {
         crearSesionYRedirigir(resultado.usuario);
       }
@@ -101,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
       console.error("Error durante el login:", error);
       mostrarMensaje(
         loginMessage,
-        "No fue posible conectar con Google Apps Script. Verifique la URL de la API y el despliegue.",
+        "No fue posible conectar con el servidor. " + error.message,
         "error"
       );
     } finally {
@@ -265,14 +256,14 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* =========================================================
-     LLAMADA GENÉRICA A LA API
+     LLAMADA GENÉRICA A LA API (a través del Proxy)
      ========================================================= */
 
   async function llamarApi(payload) {
 
-    const response = await fetch(API_URL, {
+    const response = await fetch(ENDPOINT_API, {
       method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
 
