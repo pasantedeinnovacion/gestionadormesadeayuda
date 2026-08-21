@@ -524,112 +524,15 @@ window.cargarDatosUsuario =
 
 
 /* =========================================================
-   REGISTRAR NUEVA SOLICITUD
+   NOTA IMPORTANTE
+   =========================================================
+   El manejo del formulario "Nueva solicitud" (envío,
+   validaciones, campo "Otro", etc.) vive exclusivamente
+   en js/nueva.js.
+
+   Antes existía aquí un segundo listener de "submit" sobre
+   #solicitud-form, lo que hacía que cada registro se
+   guardara DOS VECES (una vez por cada listener). Se eliminó
+   para evitar el duplicado. No agregues de nuevo lógica de
+   #solicitud-form en este archivo.
    ========================================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  const form = document.getElementById("solicitud-form");
-  if (!form) return;
-
-  /*
-   * Evita que el listener se registre más de una vez
-   * (por ejemplo si el script se incluye dos veces
-   * por error en el HTML).
-   */
-  if (form.dataset.listenerAgregado === "true") return;
-  form.dataset.listenerAgregado = "true";
-
-  /*
-   * Bandera anti doble-envío: evita que un doble clic
-   * o un doble disparo del evento "submit" generen
-   * dos peticiones al servidor.
-   */
-  let enviando = false;
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    if (enviando) {
-      return;
-    }
-
-    enviando = true;
-
-    const submitBtn = form.querySelector(
-      'button[type="submit"], input[type="submit"]'
-    );
-
-    if (submitBtn) {
-      submitBtn.disabled = true;
-    }
-
-    const tipo = document.getElementById("tipo-solicitud").value;
-
-    const datos = {
-      accion: "nuevaSolicitud",
-      idSolicitud: document.getElementById("id-solicitud").value.trim(),
-      nombre: document.getElementById("nombre").value.trim(),
-      tipo: tipo,
-      tipoOtro: document.getElementById("tipo-otro").value.trim(),
-      fechaSolicitud: document.getElementById("fecha-solicitud").value,
-      fechaMontaje: document.getElementById("fecha-montaje").value,
-      fechaRespuesta: document.getElementById("fecha-respuesta").value,
-      especificaciones: document.getElementById("especificaciones").value.trim(),
-      observaciones: document.getElementById("observaciones").value.trim()
-    };
-
-    try {
-
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify(datos)
-      });
-
-      const json = await res.json();
-
-      if (!json.ok) {
-        alert(json.error);
-        enviando = false;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-        }
-        return;
-      }
-
-      alert("Solicitud registrada correctamente");
-      window.location.href = "solicitudes.html";
-
-    } catch (err) {
-      console.error(err);
-      alert("Error al conectar con el servidor.");
-      enviando = false;
-      if (submitBtn) {
-        submitBtn.disabled = false;
-      }
-    }
-
-  });
-
-});
-
-
-/* =========================================================
-   MOSTRAR CAMPO "OTRO"
-   ========================================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  const tipo = document.getElementById("tipo-solicitud");
-  const otro = document.getElementById("tipo-otro-wrap");
-
-  if (!tipo || !otro) return;
-
-  tipo.addEventListener("change", () => {
-    otro.hidden = tipo.value !== "Otro";
-  });
-
-});
