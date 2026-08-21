@@ -46,10 +46,26 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "POST") {
+      // Cuando el frontend manda Content-Type: text/plain (para evitar
+      // el preflight OPTIONS), Vercel NO parsea el body como JSON —
+      // req.body llega como string crudo. Si ya viene parseado como
+      // objeto (Content-Type: application/json), lo dejamos igual.
+      let payload = req.body;
+      if (typeof payload === "string") {
+        try {
+          payload = JSON.parse(payload);
+        } catch (parseError) {
+          return res.status(400).json({
+            ok: false,
+            error: "No se pudo interpretar el cuerpo de la petición."
+          });
+        }
+      }
+
       const respuesta = await fetch(GAS_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(req.body || {})
+        body: JSON.stringify(payload || {})
       });
       const texto = await respuesta.text();
 
