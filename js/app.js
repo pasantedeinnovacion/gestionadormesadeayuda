@@ -521,7 +521,9 @@ window.aplicarPermisos =
 
 window.cargarDatosUsuario =
   cargarDatosUsuario;
-  /* =========================================================
+
+
+/* =========================================================
    REGISTRAR NUEVA SOLICITUD
    ========================================================= */
 
@@ -530,8 +532,37 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("solicitud-form");
   if (!form) return;
 
+  /*
+   * Evita que el listener se registre más de una vez
+   * (por ejemplo si el script se incluye dos veces
+   * por error en el HTML).
+   */
+  if (form.dataset.listenerAgregado === "true") return;
+  form.dataset.listenerAgregado = "true";
+
+  /*
+   * Bandera anti doble-envío: evita que un doble clic
+   * o un doble disparo del evento "submit" generen
+   * dos peticiones al servidor.
+   */
+  let enviando = false;
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    if (enviando) {
+      return;
+    }
+
+    enviando = true;
+
+    const submitBtn = form.querySelector(
+      'button[type="submit"], input[type="submit"]'
+    );
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+    }
 
     const tipo = document.getElementById("tipo-solicitud").value;
 
@@ -562,6 +593,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!json.ok) {
         alert(json.error);
+        enviando = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+        }
         return;
       }
 
@@ -571,6 +606,10 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       console.error(err);
       alert("Error al conectar con el servidor.");
+      enviando = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+      }
     }
 
   });
