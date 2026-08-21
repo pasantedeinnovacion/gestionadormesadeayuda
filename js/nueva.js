@@ -46,11 +46,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* ---------------------------------------------------
        COMPROBAR CONEXIÓN CON LA API
+       (ahora API_URL apunta al proxy propio /api/mesa-ayuda,
+       no directo a script.google.com, así que solo validamos
+       que exista, no el contenido de la URL)
        --------------------------------------------------- */
     const urlApi = typeof API_URL !== "undefined" ? API_URL : window.API_URL;
 
-    if (!urlApi || !urlApi.includes("script.google.com/macros/s/")) {
-      alert("No se ha configurado correctamente la conexión con Google Apps Script.");
+    if (!urlApi) {
+      alert("No se ha configurado correctamente la conexión con el servidor.");
       console.error("API_URL no está configurada correctamente:", urlApi);
       return;
     }
